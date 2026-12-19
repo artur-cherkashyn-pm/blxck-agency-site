@@ -1,0 +1,111 @@
+:root{--bg:#f4f3ef;--fg:#0b0b0b;--mut:#6b6b66;--line:#d4d3cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080808;--fg:#f2f2ee;--mut:#8a8a85;--line:#262626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080808;--fg:#f2f2ee;--mut:#8a8a85;--line:#262626;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1,h2,h3{font-family:Unbounded,"Arial Black",Impact,sans-serif;text-transform:uppercase;font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(2.2rem,8vw,6.2rem)}
+h2{font-size:clamp(1.4rem,3.4vw,2.4rem)}
+h3{font-size:clamp(1rem,1.8vw,1.3rem);letter-spacing:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+
+.hero h1 {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+.logo{font:700 18px Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em}
+nav{display:flex;gap:18px}
+nav a{font:500 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav a:hover,nav a[aria-current="page"]{color:var(--fg)}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end;padding:72px 0 80px}
+.hero p{max-width:46ch;color:var(--mut);margin:28px 0}
+.cta{display:inline-block;border:1px solid var(--fg);padding:12px 20px}
+.cta:hover{background:var(--fg);color:var(--bg)}
+.fig{aspect-ratio:1;border:1px solid var(--line);position:relative;background:radial-gradient(circle,transparent 0 37%,var(--line) 37.4% 38%,transparent 38.4%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/25% 25%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 25%}
+.fig::after{content:"";position:absolute;inset:43%;border-radius:50%;background:var(--fg)}
+.fig .mono{position:absolute;left:12px;bottom:10px}
+.sec{border-top:1px solid var(--line);padding:56px 0}
+.sec>.mono{margin-bottom:20px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.row p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.row:hover h3{text-decoration:underline;text-underline-offset:6px}
+.blk{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding:44px 0;border-top:1px solid var(--line)}
+.blk h2{margin-top:12px}
+.blk p{margin:0 0 16px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:12px 0;border-top:1px solid var(--line);color:var(--mut)}
+.page{padding:72px 0 48px}
+.page>p{max-width:56ch;color:var(--mut);margin:24px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps div{border-top:1px solid var(--line);padding-top:14px}
+.steps p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:10px 24px;margin:0}
+.kv dt{margin:0}.kv dd{margin:0}
+.big{font:700 clamp(1.1rem,3vw,2rem) Unbounded,"Arial Black",sans-serif;overflow-wrap:anywhere}
+button{font:500 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--fg);border:1px solid var(--line);padding:10px 14px;cursor:pointer;margin-top:14px}
+button:hover{border-color:var(--fg)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:760px){.hero,.blk{grid-template-columns:1fr;gap:28px}.hero{padding:48px 0}.steps{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr}.fig{max-height:260px;aspect-ratio:2/1}}
+
+/* ===================================================
+   ПОРТФОЛІО: картки з прев'ю концептів
+   =================================================== */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--fg);transform:translateY(-4px)}
+/* Вікно прев'ю 16:10. iframe рендерить сайт на 1280px і зменшується в 4 рази */
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot iframe{position:absolute;top:0;left:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none;background:#fff}
+.badge{position:absolute;top:12px;right:12px;background:var(--fg);color:var(--bg);padding:4px 8px;font-size:11px}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:1.3rem}
+.card-body p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);padding:3px 8px;font-size:10px}
+.open{margin-top:auto;padding-top:8px;color:var(--fg)}
+.card:hover .open{text-decoration:underline;text-underline-offset:4px}
+.note{color:var(--mut);margin:24px 0 0;max-width:70ch}
+
+/* ===================================================
+   РОЗБОРИ РЕКЛАМИ
+   =================================================== */
+.lead{color:var(--mut);max-width:60ch;margin:0 0 32px}
+.num{font:700 clamp(2rem,5vw,3.6rem)/1 Unbounded,"Arial Black",sans-serif;letter-spacing:-.03em;margin:24px 0 8px}
+/* Таблиця прокручується вбік на вузьких екранах */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:680px;font-size:15px}
+.tbl th{font:500 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--fg)}
+.tbl td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{color:var(--mut)}.tbl td b{color:var(--fg)}
+.case{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding:44px 0;border-top:1px solid var(--line)}
+.case h2{margin-top:12px}
+.kv--case{grid-template-columns:130px 1fr;gap:14px 24px}
+.kv--case dd{color:var(--mut)}
+.src{display:inline-block;margin-top:24px;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:4px}
+.src:hover{border-color:var(--fg)}
+.steps--5{grid-template-columns:repeat(5,1fr)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{border-top:1px solid var(--line);padding-top:4px}
+.stat .num{margin-top:16px}
+.stat p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.stat:hover .num{text-decoration:underline;text-underline-offset:8px}
+
+@media (max-width:960px){.steps--5{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+/* На телефоні прев'ю не вантажимо (важко), лишається кольорова обкладинка */
+@media (max-width:760px){.case{grid-template-columns:1fr;gap:20px}.kv--case{grid-template-columns:1fr;gap:4px}.kv--case dd{margin-bottom:12px}.shot iframe{display:none}.cards{grid-template-columns:1fr}}
+/* Шапка на телефоні: 5 пунктів меню переносяться на новий рядок, а не вилазять за екран */
+@media (max-width:760px){nav{flex-wrap:wrap;gap:8px 14px}html,body{overflow-x:hidden}}
+/* Назва на кольоровій обкладинці: видно лише на телефоні, де живого прев'ю немає */
+.cover-name{display:none;position:absolute;inset:0;place-items:center;font:700 clamp(1.6rem,8vw,2.4rem) Unbounded,"Arial Black",sans-serif;text-transform:uppercase}
+@media (max-width:760px){.cover-name{display:grid}}

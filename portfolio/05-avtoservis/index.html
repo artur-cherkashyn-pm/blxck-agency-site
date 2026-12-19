@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Концепт-проєкт BLXCK AGENCY. СТО «Гараж 24» вигадане, усі дані демонстраційні. -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Гараж 24 — СТО у Харкові (концепт)</title>
+  <meta name="description" content="Діагностика, ремонт ходової, ТО, шиномонтаж. Онлайн-запис на зручний час.">
+  <!-- Roboto Condensed: вузький технічний шрифт з кирилицею -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">ГАРАЖ<b>24</b></a>
+      <!-- Статус «відкрито/зачинено» рахує script.js за поточним часом -->
+      <span class="status" id="status">…</span>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="#services">Послуги</a>
+        <a href="#why">Чому ми</a>
+        <a href="#booking" class="btn btn--small">Онлайн-запис</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <p class="kicker">// СТО · Харків, вул. Академіка Павлова 140</p>
+          <h1>Ремонт авто <br><span>без сюрпризів</span> у рахунку</h1>
+          <p class="lead">Узгоджуємо кожну роботу до початку. Показуємо старі деталі. Гарантія 6 місяців або 10 000 км.</p>
+          <div class="hero__buttons">
+            <a href="#booking" class="btn">Записатися на діагностику</a>
+            <a href="tel:+380570000000" class="btn btn--outline">Подзвонити</a>
+          </div>
+        </div>
+        <!-- «Спідометр» на CSS: стрілку крутить анімація -->
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge__dial"></div>
+          <div class="gauge__needle"></div>
+          <div class="gauge__label">24<small>роки досвіду</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПОСЛУГИ ===== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Послуги <span>і ціни</span></h2>
+        <div class="services">
+          <div class="service"><span class="num">01</span><h3>Комп'ютерна діагностика</h3><p>Зчитування помилок, перевірка датчиків, звіт із фото.</p><b>від 500 ₴</b></div>
+          <div class="service"><span class="num">02</span><h3>Заміна масла і фільтрів</h3><p>Масло клієнта або наше. Скидаємо сервісний інтервал.</p><b>від 400 ₴</b></div>
+          <div class="service"><span class="num">03</span><h3>Ремонт ходової</h3><p>Діагностика підвіски, заміна амортизаторів, сайлентблоків.</p><b>від 800 ₴</b></div>
+          <div class="service"><span class="num">04</span><h3>Гальмівна система</h3><p>Колодки, диски, супорти, заміна гальмівної рідини.</p><b>від 600 ₴</b></div>
+          <div class="service"><span class="num">05</span><h3>Шиномонтаж</h3><p>Сезонна заміна, балансування, зберігання шин.</p><b>від 700 ₴</b></div>
+          <div class="service"><span class="num">06</span><h3>Розвал-сходження</h3><p>3D-стенд Hunter, друкуємо звіт до і після.</p><b>900 ₴</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЧОМУ МИ ===== -->
+    <section id="why" class="section section--stripe">
+      <div class="container why">
+        <div><b>6 міс.</b><span>гарантія на роботи</span></div>
+        <div><b>4 поста</b><span>без черг і очікування</span></div>
+        <div><b>☕ Wi-Fi</b><span>зона очікування</span></div>
+        <div><b>📷 Фото</b><span>звіт у Viber</span></div>
+      </div>
+    </section>
+
+    <!-- ===== ОНЛАЙН-ЗАПИС ===== -->
+    <section id="booking" class="section">
+      <div class="container">
+        <h2>Онлайн-<span>запис</span></h2>
+        <form class="booking" id="bookingForm" novalidate>
+          <div class="booking__col">
+            <label>Марка і модель авто<input type="text" name="car" placeholder="Toyota Camry 2018" required></label>
+            <label>Ім'я<input type="text" name="name" placeholder="Олександр" required></label>
+            <label>Телефон<input type="tel" name="phone" placeholder="+380..." required></label>
+            <label>Послуга
+              <select name="service">
+                <option>Діагностика</option><option>Заміна масла</option><option>Ходова</option>
+                <option>Гальма</option><option>Шиномонтаж</option><option>Розвал-сходження</option>
+              </select>
+            </label>
+          </div>
+          <div class="booking__col">
+            <!-- Дні і години генерує script.js -->
+            <p class="label">Оберіть день</p>
+            <div class="days" id="days"></div>
+            <p class="label">Оберіть час <small>(сірі — зайняті)</small></p>
+            <div class="slots" id="slots"></div>
+            <button type="submit" class="btn btn--full">Підтвердити запис</button>
+            <p class="form__message" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© Гараж 24. Концепт-проєкт від <b>BLXCK AGENCY</b>, СТО вигадане, ціни умовні.</div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ===== ПОВЕРНЕННЯ НА САЙТ BLXCK =====
+       Плаваюча кнопка «назад». Стилі прямо тут, щоб не чіпати style.css концепту.
+       Якщо сторінка відкрита як прев'ю (в iframe на сайті агенції), кнопку ховаємо. -->
+  <a id="blxck-back" href="../../index.html#portfolio"
+     style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b0b0b;color:#f2f2ee;border:1px solid #f2f2ee;padding:10px 16px;font:500 12px/1 monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">← BLXCK / Портфоліо</a>
+  <script>if (window.self !== window.top) document.getElementById("blxck-back").remove();</script>
+</body>
+</html>

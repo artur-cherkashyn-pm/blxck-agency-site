@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- Концепт-проєкт BLXCK AGENCY. Салон «Лумі» вигаданий, усі дані демонстраційні. -->
+<html lang="uk">
+<head>
+  <!-- Кодування і адаптивність під телефони -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Лумі — салон краси у Львові (концепт)</title>
+  <meta name="description" content="Салон краси Лумі: стрижки, фарбування, манікюр, догляд за обличчям. Онлайн-запис.">
+  <!-- Шрифти з Google Fonts: Cormorant для заголовків, Manrope для тексту -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Лумі<span>.</span></a>
+      <!-- Кнопка-бургер видна тільки на телефоні -->
+      <button class="burger" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="#services">Послуги</a>
+        <a href="#prices">Ціни</a>
+        <a href="#team">Майстри</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#booking" class="btn btn--small">Записатися</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ПЕРШИЙ ЕКРАН (HERO) ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Салон краси · Львів, вул. Франка 12</p>
+          <h1>Краса, яка виглядає <em>природно</em></h1>
+          <p class="hero__lead">Стрижки, фарбування, манікюр і догляд за шкірою. Працюємо на преміальній косметиці, без поспіху і зайвих продажів.</p>
+          <div class="hero__buttons">
+            <a href="#booking" class="btn">Записатися онлайн</a>
+            <a href="#prices" class="btn btn--ghost">Дивитися ціни</a>
+          </div>
+        </div>
+        <!-- Декоративна «картинка» зроблена на CSS, щоб не залежати від фото -->
+        <div class="hero__art" aria-hidden="true">
+          <div class="arch"></div>
+          <div class="badge">4.9 ★<small>230 відгуків</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПОСЛУГИ ===== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section__title">Наші послуги</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon">✂</div>
+            <h3>Волосся</h3>
+            <p>Жіночі та чоловічі стрижки, укладки, фарбування AirTouch, догляд.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">💅</div>
+            <h3>Нігті</h3>
+            <p>Манікюр, педикюр, покриття гель-лаком, дизайн, зміцнення.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">✿</div>
+            <h3>Обличчя</h3>
+            <p>Чистка, пілінги, доглядові процедури, оформлення брів і вій.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЦІНИ З ВКЛАДКАМИ ===== -->
+    <section id="prices" class="section section--tinted">
+      <div class="container">
+        <h2 class="section__title">Ціни</h2>
+        <!-- Кнопки-вкладки. data-tab каже, яку таблицю показати -->
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="hair">Волосся</button>
+          <button class="tab" data-tab="nails">Нігті</button>
+          <button class="tab" data-tab="face">Обличчя</button>
+        </div>
+
+        <ul class="price-list is-active" id="hair">
+          <li><span>Жіноча стрижка</span><b>від 650 ₴</b></li>
+          <li><span>Чоловіча стрижка</span><b>450 ₴</b></li>
+          <li><span>Фарбування в один тон</span><b>від 1 400 ₴</b></li>
+          <li><span>AirTouch / балаяж</span><b>від 3 200 ₴</b></li>
+          <li><span>Укладка</span><b>від 500 ₴</b></li>
+        </ul>
+        <ul class="price-list" id="nails">
+          <li><span>Манікюр без покриття</span><b>400 ₴</b></li>
+          <li><span>Манікюр + гель-лак</span><b>750 ₴</b></li>
+          <li><span>Педикюр + гель-лак</span><b>900 ₴</b></li>
+          <li><span>Дизайн (1 ніготь)</span><b>від 30 ₴</b></li>
+        </ul>
+        <ul class="price-list" id="face">
+          <li><span>Комбінована чистка</span><b>1 100 ₴</b></li>
+          <li><span>Пілінг</span><b>від 900 ₴</b></li>
+          <li><span>Корекція і фарбування брів</span><b>450 ₴</b></li>
+          <li><span>Ламінування вій</span><b>700 ₴</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== МАЙСТРИ ===== -->
+    <section id="team" class="section">
+      <div class="container">
+        <h2 class="section__title">Майстри</h2>
+        <div class="team">
+          <div class="person"><div class="avatar a1">О</div><h3>Олена</h3><p>Колорист, 9 років досвіду</p></div>
+          <div class="person"><div class="avatar a2">М</div><h3>Марта</h3><p>Майстер манікюру</p></div>
+          <div class="person"><div class="avatar a3">І</div><h3>Ірина</h3><p>Косметолог-естетист</p></div>
+          <div class="person"><div class="avatar a4">Д</div><h3>Дмитро</h3><p>Барбер, стиліст</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВІДГУКИ ===== -->
+    <section id="reviews" class="section section--tinted">
+      <div class="container">
+        <h2 class="section__title">Відгуки</h2>
+        <div class="reviews">
+          <blockquote>«Нарешті знайшла колориста, який чує, що я хочу. Колір тримається вже два місяці.»<cite>Анна К.</cite></blockquote>
+          <blockquote>«Затишно, все стерильно, манікюр ідеальний. Записуюсь знову.»<cite>Софія Т.</cite></blockquote>
+          <blockquote>«Чистка обличчя без болю і почервоніння наступного дня. Рекомендую Ірину.»<cite>Юлія Р.</cite></blockquote>
+        </div>
+        <p class="note">Відгуки в концепті демонстраційні.</p>
+      </div>
+    </section>
+
+    <!-- ===== ФОРМА ЗАПИСУ ===== -->
+    <section id="booking" class="section">
+      <div class="container booking">
+        <div>
+          <h2 class="section__title">Запис онлайн</h2>
+          <p>Залиште заявку, адміністратор передзвонить протягом 15 хвилин і підбере зручний час.</p>
+          <p class="contacts">📍 вул. Франка 12, Львів<br>📞 +38 (067) 000-00-00<br>🕘 Щодня 9:00–21:00</p>
+        </div>
+        <!-- novalidate вимикає стандартні підказки браузера, перевіряємо в script.js -->
+        <form class="form" id="bookingForm" novalidate>
+          <label>Ваше ім'я<input type="text" name="name" placeholder="Олена" required></label>
+          <label>Телефон<input type="tel" name="phone" placeholder="+380..." required></label>
+          <label>Послуга
+            <select name="service">
+              <option>Волосся</option><option>Нігті</option><option>Обличчя</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Надіслати заявку</button>
+          <p class="form__message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© Лумі. Концепт-проєкт від <b>BLXCK AGENCY</b>, бізнес вигаданий.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ===== ПОВЕРНЕННЯ НА САЙТ BLXCK =====
+       Плаваюча кнопка «назад». Стилі прямо тут, щоб не чіпати style.css концепту.
+       Якщо сторінка відкрита як прев'ю (в iframe на сайті агенції), кнопку ховаємо. -->
+  <a id="blxck-back" href="../../index.html#portfolio"
+     style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b0b0b;color:#f2f2ee;border:1px solid #f2f2ee;padding:10px 16px;font:500 12px/1 monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">← BLXCK / Портфоліо</a>
+  <script>if (window.self !== window.top) document.getElementById("blxck-back").remove();</script>
+</body>
+</html>

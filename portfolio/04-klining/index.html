@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Концепт-проєкт BLXCK AGENCY. Сервіс «Чисто» вигаданий, усі дані демонстраційні. -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Чисто — прибирання квартир в Одесі (концепт)</title>
+  <meta name="description" content="Прибирання квартир і будинків. Ціна за 30 секунд, приїдемо вже завтра.">
+  <!-- Nunito: м'який округлий шрифт, «дружній» настрій -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo"><span class="logo__bubble">✦</span>чисто</a>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="#calc">Ціна</a>
+        <a href="#included">Що входить</a>
+        <a href="#how">Як це працює</a>
+        <a href="#calc" class="btn btn--small">Замовити</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <!-- Декоративні «бульбашки» на фоні -->
+      <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+      <div class="container hero__inner">
+        <h1>Повертайтесь у <mark>чисту</mark> квартиру</h1>
+        <p class="lead">Перевірені клінери, власна еко-хімія і фіксована ціна. Приїдемо вже завтра з 8:00.</p>
+        <a href="#calc" class="btn">Порахувати ціну</a>
+        <div class="trust">
+          <span>⭐ 4.9 у Google</span><span>🧾 Без передоплати</span><span>🛡 Страховка майна</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КАЛЬКУЛЯТОР ===== -->
+    <section id="calc" class="section">
+      <div class="container">
+        <h2 class="title">Скільки коштує прибирання?</h2>
+        <div class="calc">
+          <!-- Перемикач типу прибирання. data-base = базова ціна, data-room = за кімнату -->
+          <div class="segmented" role="radiogroup">
+            <button class="seg is-active" data-base="700" data-room="300">Підтримуюче</button>
+            <button class="seg" data-base="1500" data-room="550">Генеральне</button>
+            <button class="seg" data-base="2200" data-room="800">Після ремонту</button>
+          </div>
+
+          <!-- Лічильники кімнат і санвузлів з кнопками − / + -->
+          <div class="counters">
+            <div class="counter" data-name="rooms" data-min="1">
+              <span>Кімнати</span>
+              <button class="minus" aria-label="Менше">−</button>
+              <output>1</output>
+              <button class="plus" aria-label="Більше">+</button>
+            </div>
+            <div class="counter" data-name="baths" data-min="1">
+              <span>Санвузли</span>
+              <button class="minus" aria-label="Менше">−</button>
+              <output>1</output>
+              <button class="plus" aria-label="Більше">+</button>
+            </div>
+          </div>
+
+          <!-- Як часто: знижка у відсотках у value -->
+          <div class="freq">
+            <label><input type="radio" name="freq" value="0" checked> Один раз</label>
+            <label><input type="radio" name="freq" value="10"> Раз на місяць <em>−10%</em></label>
+            <label><input type="radio" name="freq" value="20"> Щотижня <em>−20%</em></label>
+          </div>
+
+          <div class="calc__bottom">
+            <div>
+              <div class="price" id="price">1 300 ₴</div>
+              <div class="time" id="time">≈ 3 год роботи</div>
+            </div>
+            <button class="btn" id="orderBtn">Замовити прибирання</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЩО ВХОДИТЬ ===== -->
+    <section id="included" class="section section--blue">
+      <div class="container">
+        <h2 class="title">Що входить у прибирання</h2>
+        <div class="rooms">
+          <div class="room"><div class="room__icon">🛋</div><h3>Кімнати</h3>
+            <ul><li>Пил з усіх поверхонь</li><li>Миття підлоги і плінтусів</li><li>Дзеркала і скло</li><li>Заправимо ліжко</li></ul></div>
+          <div class="room"><div class="room__icon">🍳</div><h3>Кухня</h3>
+            <ul><li>Фасади і стільниці</li><li>Плита і мікрохвильовка</li><li>Мийка і змішувач</li><li>Винесемо сміття</li></ul></div>
+          <div class="room"><div class="room__icon">🛁</div><h3>Санвузол</h3>
+            <ul><li>Ванна або душ</li><li>Унітаз з усіх боків</li><li>Плитка і шви</li><li>Дезінфекція</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЯК ЦЕ ПРАЦЮЄ ===== -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="title">Як це працює</h2>
+        <div class="how">
+          <div><b>1</b><h3>Замовлення</h3><p>Порахуйте ціну і залиште номер. Займе 30 секунд.</p></div>
+          <div><b>2</b><h3>Підтвердження</h3><p>Менеджер уточнить деталі і час у Viber чи Telegram.</p></div>
+          <div><b>3</b><h3>Прибирання</h3><p>Клінер приїде з усім необхідним. Ви оплачуєте після.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== СПЛИВАЮЧЕ ВІКНО ЗАМОВЛЕННЯ (тег dialog) ===== -->
+  <dialog id="orderDialog" class="dialog">
+    <form id="orderForm" novalidate>
+      <h3>Оформити замовлення</h3>
+      <p class="summary" id="summary"></p>
+      <input type="text" name="name" placeholder="Ім'я" required>
+      <input type="tel" name="phone" placeholder="Телефон" required>
+      <button type="submit" class="btn btn--full">Підтвердити</button>
+      <button type="button" class="close" id="closeDialog" aria-label="Закрити">×</button>
+      <p class="form__message" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container">© Чисто. Концепт-проєкт від <b>BLXCK AGENCY</b>, сервіс вигаданий, ціни умовні.</div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ===== ПОВЕРНЕННЯ НА САЙТ BLXCK =====
+       Плаваюча кнопка «назад». Стилі прямо тут, щоб не чіпати style.css концепту.
+       Якщо сторінка відкрита як прев'ю (в iframe на сайті агенції), кнопку ховаємо. -->
+  <a id="blxck-back" href="../../index.html#portfolio"
+     style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b0b0b;color:#f2f2ee;border:1px solid #f2f2ee;padding:10px 16px;font:500 12px/1 monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">← BLXCK / Портфоліо</a>
+  <script>if (window.self !== window.top) document.getElementById("blxck-back").remove();</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Концепт-проєкт BLXCK AGENCY. Клініка «Біла Лінія» вигадана, усі дані демонстраційні. -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Біла Лінія — стоматологія в Києві (концепт)</title>
+  <meta name="description" content="Сучасна стоматологія: лікування, імпланти, вініри, дитячий прийом. Безкоштовна консультація.">
+  <!-- Шрифт Onest добре читається і підтримує кирилицю -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхня смужка з контактами -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>📍 Київ, просп. Перемоги 45</span>
+      <span>🕘 Пн–Сб 8:00–20:00</span>
+      <a href="tel:+380440000000">📞 +38 (044) 000-00-00</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo"><span class="logo__mark">+</span> Біла Лінія</a>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="#services">Послуги</a>
+        <a href="#doctors">Лікарі</a>
+        <a href="#faq">Питання</a>
+        <a href="#booking" class="btn btn--small">Консультація</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <span class="pill">Безкоштовна консультація до 31 грудня</span>
+          <h1>Лікування зубів <span class="accent">без болю</span> і страху</h1>
+          <p class="lead">Сучасна стоматологія з мікроскопом, 3D-сканером і власною лабораторією. Складаємо план лікування з фіксованою ціною.</p>
+          <a href="#booking" class="btn">Записатися на прийом</a>
+          <!-- Цифри-лічильники: data-count = кінцеве число, JS анімує від 0 -->
+          <div class="stats">
+            <div><b data-count="12">0</b><span>років роботи</span></div>
+            <div><b data-count="8500">0</b><span>пацієнтів</span></div>
+            <div><b data-count="15">0</b><span>лікарів</span></div>
+          </div>
+        </div>
+        <!-- Ілюстрація зуба на чистому SVG -->
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 200 220" class="tooth">
+            <path d="M100 30c-20-18-62-20-72 14-8 28 4 52 10 80 6 30 6 70 24 76 16 5 18-40 38-40s22 45 38 40c18-6 18-46 24-76 6-28 18-52 10-80-10-34-52-32-72-14z" />
+          </svg>
+          <div class="float float--1">✓ Гарантія до 5 років</div>
+          <div class="float float--2">✓ Оплата частинами</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПОСЛУГИ ===== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="title">Послуги і ціни</h2>
+        <div class="services">
+          <div class="service"><h3>Лікування карієсу</h3><p>Пломба світлового затвердіння, анестезія включена.</p><b>від 1 200 ₴</b></div>
+          <div class="service"><h3>Професійна гігієна</h3><p>Ультразвук, Air Flow, полірування, фторування.</p><b>1 600 ₴</b></div>
+          <div class="service"><h3>Імплантація</h3><p>Імпланти Straumann, Osstem. Коронка під ключ.</p><b>від 18 000 ₴</b></div>
+          <div class="service"><h3>Вініри</h3><p>Керамічні вініри E.max з цифровим моделюванням усмішки.</p><b>від 12 000 ₴</b></div>
+          <div class="service"><h3>Відбілювання</h3><p>Система ZOOM 4, до 8 тонів за один візит.</p><b>6 500 ₴</b></div>
+          <div class="service"><h3>Дитячий прийом</h3><p>Ігрова кімната, лікування під наглядом батьків.</p><b>від 800 ₴</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЛІКАРІ ===== -->
+    <section id="doctors" class="section section--soft">
+      <div class="container">
+        <h2 class="title">Наші лікарі</h2>
+        <div class="doctors">
+          <div class="doctor"><div class="photo">АК</div><h3>Андрій Коваль</h3><p>Хірург-імплантолог, 14 років</p></div>
+          <div class="doctor"><div class="photo">НМ</div><h3>Наталія Мельник</h3><p>Терапевт, ендодонтист</p></div>
+          <div class="doctor"><div class="photo">ОС</div><h3>Олег Савчук</h3><p>Ортопед, естетична стоматологія</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ: тег details сам відкривається/закривається без JS ===== -->
+    <section id="faq" class="section">
+      <div class="container container--narrow">
+        <h2 class="title">Часті питання</h2>
+        <details class="faq" open>
+          <summary>Чи боляче лікувати зуби?</summary>
+          <p>Ні. Ми використовуємо сучасну анестезію і перед уколом наносимо знеболювальний гель, тому ви не відчуваєте навіть голки.</p>
+        </details>
+        <details class="faq">
+          <summary>Скільки коштує консультація?</summary>
+          <p>До кінця грудня консультація з планом лікування безкоштовна. Звичайна ціна 400 ₴.</p>
+        </details>
+        <details class="faq">
+          <summary>Чи можна оплатити частинами?</summary>
+          <p>Так, доступна оплата частинами від банку до 10 місяців без переплат.</p>
+        </details>
+        <details class="faq">
+          <summary>З якого віку приймаєте дітей?</summary>
+          <p>З 3 років. Перший візит адаптаційний: знайомимо дитину з лікарем і кабінетом.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== ЗАПИС ===== -->
+    <section id="booking" class="section section--brand">
+      <div class="container booking">
+        <div>
+          <h2>Запишіться на безкоштовну консультацію</h2>
+          <p>Огляд, знімок і план лікування з точною вартістю. Без нав'язування послуг.</p>
+        </div>
+        <form class="form" id="bookingForm" novalidate>
+          <input type="text" name="name" placeholder="Ім'я" required>
+          <input type="tel" name="phone" placeholder="Телефон" required>
+          <!-- Дата: мінімальна дата (сьогодні) ставиться в script.js -->
+          <input type="date" name="date" required>
+          <button class="btn btn--white" type="submit">Записатися</button>
+          <p class="form__message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© Біла Лінія. Концепт-проєкт від <b>BLXCK AGENCY</b>, клініка вигадана. Ліцензія МОЗ у реальному проєкті вказується тут.</div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ===== ПОВЕРНЕННЯ НА САЙТ BLXCK =====
+       Плаваюча кнопка «назад». Стилі прямо тут, щоб не чіпати style.css концепту.
+       Якщо сторінка відкрита як прев'ю (в iframe на сайті агенції), кнопку ховаємо. -->
+  <a id="blxck-back" href="../../index.html#portfolio"
+     style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b0b0b;color:#f2f2ee;border:1px solid #f2f2ee;padding:10px 16px;font:500 12px/1 monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">← BLXCK / Портфоліо</a>
+  <script>if (window.self !== window.top) document.getElementById("blxck-back").remove();</script>
+</body>
+</html>

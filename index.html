@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blxck / Цифрова студія</title>
+<meta name="description" content="Сайти, інтернет-магазини та цифрові продукти. Від брифу до запуску.">
+<!-- Іконка вкладки і прев'ю для соцмереж (коли кидаєш посилання в Instagram/Telegram) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://blxck.agency/">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blxck.agency/">
+<meta property="og:title" content="BLXCK AGENCY / Цифрова студія">
+<meta property="og:description" content="Сайти та реклама для локального бізнесу. Від брифу до запуску.">
+<meta property="og:locale" content="uk_UA">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home">BLXCK AGENCY /</a>
+<!-- Навігація: кожне посилання відкриває свій розділ (див. route() у script.js) -->
+<nav><a href="#work" data-nav="work">Напрямки</a><a href="#portfolio" data-nav="portfolio">Портфоліо</a><a href="#cases" data-nav="cases">Розбори</a><a href="#about" data-nav="about">Про нас</a><a href="#contact" data-nav="contact">Контакти</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="view on" data-v="home">
+<div class="hero">
+<div>
+<div class="mono">ВАШ НАСТУПНИЙ РІВЕНЬ ПОЧИНАЄТЬСЯ ТУТ</div>
+<h1 style="margin-top:20px">Digital естетика</h1>
+<p>Сайти та маркетинг, об'єднані однією метою — розвитком вашого бізнесу.</p>
+<a class="cta mono" style="color:var(--fg)" href="#work">Наші напрямки ↗</a>
+</div>
+<div class="fig"><span class="mono">01 — Форма / Система</span></div>
+</div>
+<div class="sec">
+<div class="mono">01 — 04 / Напрямки</div>
+<h2>Чотири напрямки. Один курс.</h2>
+<div id="list" style="margin-top:32px"></div>
+</div>
+<!-- ===== АНОНС ПОРТФОЛІО НА ГОЛОВНІЙ: 3 перші концепти, картки малює script.js ===== -->
+<div class="sec">
+<div class="mono">05 / Портфоліо</div>
+<div class="sec-head"><h2>Концепт-проєкти.</h2><a class="cta mono" href="#portfolio">Усі 5 робіт ↗</a></div>
+<div class="cards" id="workPreview"></div>
+</div>
+
+<!-- ===== АНОНС РОЗБОРІВ РЕКЛАМИ ===== -->
+<div class="sec">
+<div class="mono">06 / Розбори реклами</div>
+<div class="sec-head"><h2>Що працює в рекламі локального бізнесу.</h2><a class="cta mono" href="#cases">Читати розбори ↗</a></div>
+<div class="stats" id="statsPreview"></div>
+</div>
+
+<div class="sec">
+<div class="mono">07 / Філософія</div>
+<h1 style="font-size:clamp(1.8rem,6vw,4.4rem)">Менше шуму.<br>Більше сенсу.</h1>
+<p style="max-width:52ch;color:var(--mut);margin:24px 0">Ми працюємо на перетині технологій, дизайну та продажів: проєктуємо, будуємо й запускаємо.</p>
+<a class="cta mono" href="#about">Про нас ↗</a>
+</div>
+</section>
+
+<section class="view" data-v="work">
+<div class="page"><div class="mono">01 — 04 / Напрямки</div>
+<h1 style="margin-top:16px">Чотири напрямки.</h1>
+<p>Від першого екрана до роботи сайту після запуску.</p></div>
+<div id="blocks"></div>
+</section>
+
+<!-- ===== РОЗДІЛ «ПОРТФОЛІО» =====
+     Картки з живим прев'ю кожного концепту. Самі сайти лежать у папці portfolio/. -->
+<section class="view" data-v="portfolio">
+<div class="page"><div class="mono">Портфоліо / Концепти</div>
+<h1 style="margin-top:16px">Концепт-проєкти.</h1>
+<p>П'ять демонстраційних сайтів для локального бізнесу. Компанії вигадані, але кожен сайт показує інший стиль і корисну для клієнта функцію: запис, калькулятор, вибір часу.</p></div>
+<div class="sec"><div class="mono">01 — 05 / Роботи</div>
+<div class="cards" id="workAll"></div>
+<p class="note mono">* Усі проєкти концептуальні. Бізнеси, ціни й відгуки вигадані для демонстрації.</p></div>
+<div class="sec"><div class="mono">Ваш проєкт</div>
+<h2 style="margin-bottom:24px">Хочете такий сайт для свого бізнесу?</h2>
+<a class="cta mono" href="#contact">Обговорити проєкт ↗</a></div>
+</section>
+
+<!-- ===== РОЗДІЛ «РОЗБОРИ РЕКЛАМИ» (з дослідження RK) =====
+     Це розбори ЧУЖИХ публічних кейсів, тому під кожним є посилання на джерело. -->
+<section class="view" data-v="cases">
+<div class="page"><div class="mono">Розбори / Реклама</div>
+<h1 style="margin-top:16px">Що працює в рекламі.</h1>
+<p>Розібрали шість публічних кейсів реклами в Google і Meta для локальних послуг в Україні (2021–2026). Кожен за однією схемою: ніша, задача, що зробили, результат і що ми беремо собі.</p></div>
+
+<div class="sec"><div class="mono">01 / Коротко</div>
+<h2 style="margin-bottom:24px">Шість кейсів в одній таблиці.</h2>
+<div class="tbl-wrap"><table class="tbl" id="casesTable"></table></div>
+<p class="note">Ціна заявки в локальних послугах коливається від 3 $ (клінінг через квіз) до 1 170 грн (імплантація). Найдешевше виходять прості термінові послуги.</p></div>
+
+<div class="sec"><div class="mono">02 / Кейси</div>
+<div id="casesList"></div></div>
+
+<div class="sec"><div class="mono">03 / Наш підхід</div>
+<h2 style="margin-bottom:12px">П'ять правил із цих кейсів.</h2>
+<p class="lead">У локальних послугах виграє не хитрий таргетинг, а правильний облік заявок і проста вхідна пропозиція.</p>
+<div class="steps steps--5" id="approach"></div></div>
+
+<div class="sec"><p class="note mono">* Це розбори публічних кейсів інших агенцій і фахівців, не наші роботи. Цифри взяті з джерел і перевірені 19.12.2026. Агенції публікують найкращі результати, тож це орієнтир, а не гарантія.</p>
+<a class="cta mono" href="#contact" style="margin-top:16px">Запустити рекламу з нами ↗</a></div>
+</section>
+
+<section class="view" data-v="about">
+<div class="page"><div class="mono">Про нас</div>
+<h1 style="margin-top:16px">Незалежно. За задумом.</h1>
+<p>Невелика цифрова студія, що поєднує розробку, дизайн і просування. Ми зосереджені на тому, щоб створювати й удосконалювати цифрові продукти.</p></div>
+<div class="sec"><div class="mono">01 / Підхід</div>
+<h2 style="margin-bottom:32px">Працюємо з точністю.</h2>
+<div class="steps">
+<div><div class="mono">01</div><h3>Бриф</h3><p>З’ясовуємо цілі, аудиторію та приклади, що подобаються.</p></div>
+<div><div class="mono">02</div><h3>Макет</h3><p>Малюємо у Figma й погоджуємо до початку розробки.</p></div>
+<div><div class="mono">03</div><h3>Розробка</h3><p>Збираємо сайт на WordPress або WebFlow, перевіряємо на всіх екранах.</p></div>
+<div><div class="mono">04</div><h3>Запуск</h3><p>Публікуємо, навчаємо працювати з сайтом, залишаємося на зв’язку.</p></div>
+</div></div>
+<div class="sec"><div class="mono">02 / Інформація</div>
+<dl class="kv"><dt class="mono">Назва</dt><dd>Назва студії або ФОП</dd><dt class="mono">Місто</dt><dd>Місто, Україна</dd><dt class="mono">Напрямки</dt><dd>Лендінги, інтернет-магазини, дизайн, підтримка.</dd></dl></div>
+</section>
+
+<section class="view" data-v="contact">
+<div class="page"><div class="mono">Контакти</div>
+<h1 style="margin-top:16px">Напиши нам.</h1>
+<p>Розкажіть коротко про задачу, і ми відповімо протягом робочого дня.</p></div>
+<div class="sec"><div class="mono">01 / Пошта</div>
+<div class="big" id="mail">hello@blxck.agency</div>
+<button id="copy" type="button">Скопіювати адресу ↗</button></div>
+<div class="sec"><div class="mono">02 / Telegram</div>
+<div class="big">@your_handle</div></div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<div><div class="logo">BLXCK AGENCY /</div><div class="mono" style="margin-top:8px">Незалежно за задумом.</div></div>
+<nav><a href="#work">Напрямки</a><a href="#portfolio">Портфоліо</a><a href="#cases">Розбори</a><a href="#about">Про нас</a><a href="#contact">Контакти</a></nav>
+<div class="mono">© 2026 BLXCK AGENCY</div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>

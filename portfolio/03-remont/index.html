@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Концепт-проєкт BLXCK AGENCY. Компанія «Майстер Плюс» вигадана, усі дані демонстраційні. -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Майстер Плюс — ремонт квартир під ключ у Дніпрі (концепт)</title>
+  <meta name="description" content="Ремонт квартир під ключ з фіксованим кошторисом. Порахуйте вартість онлайн.">
+  <!-- Oswald: вузький «будівельний» шрифт для заголовків -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">МАЙСТЕР<span>+</span></a>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="#calc">Калькулятор</a>
+        <a href="#works">Роботи</a>
+        <a href="#steps">Етапи</a>
+        <a href="tel:+380560000000" class="phone">+38 (056) 000-00-00</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container">
+        <p class="tag">Ремонт квартир під ключ · Дніпро</p>
+        <h1>Ремонт за <span>фіксованим</span> кошторисом. Ціна не зросте.</h1>
+        <ul class="hero__list">
+          <li>Договір із термінами і штрафами для нас</li>
+          <li>Щотижневий фотозвіт у Telegram</li>
+          <li>Гарантія 3 роки на всі роботи</li>
+        </ul>
+        <a href="#calc" class="btn">Порахувати вартість за 1 хвилину</a>
+      </div>
+    </section>
+
+    <!-- ===== КАЛЬКУЛЯТОР ===== -->
+    <section id="calc" class="section">
+      <div class="container calc">
+        <div class="calc__form">
+          <h2>Калькулятор ремонту</h2>
+
+          <!-- Повзунок площі: oninput оновлює число через script.js -->
+          <label class="field">
+            <span>Площа квартири: <b id="areaValue">60</b> м²</span>
+            <input type="range" id="area" min="20" max="200" step="1" value="60">
+          </label>
+
+          <!-- Тип ремонту: radio-кнопки, value = ціна за м² -->
+          <fieldset class="field">
+            <legend>Тип ремонту</legend>
+            <label class="option"><input type="radio" name="type" value="3500" checked> Косметичний <small>3 500 ₴/м²</small></label>
+            <label class="option"><input type="radio" name="type" value="6500"> Капітальний <small>6 500 ₴/м²</small></label>
+            <label class="option"><input type="radio" name="type" value="9800"> Дизайнерський <small>9 800 ₴/м²</small></label>
+          </fieldset>
+
+          <!-- Додаткові послуги: фіксована сума -->
+          <fieldset class="field">
+            <legend>Додатково</legend>
+            <label class="option"><input type="checkbox" class="extra" value="25000"> Дизайн-проєкт <small>+25 000 ₴</small></label>
+            <label class="option"><input type="checkbox" class="extra" value="18000"> Заміна електрики <small>+18 000 ₴</small></label>
+            <label class="option"><input type="checkbox" class="extra" value="9000"> Вивіз сміття <small>+9 000 ₴</small></label>
+          </fieldset>
+        </div>
+
+        <!-- Результат -->
+        <aside class="calc__result">
+          <p>Орієнтовна вартість робіт</p>
+          <div class="total" id="total">210 000 ₴</div>
+          <p class="days">Термін: <b id="days">~45</b> днів</p>
+          <p class="small">Точний кошторис складемо після безкоштовного виїзду заміру.</p>
+          <form id="leadForm" novalidate>
+            <input type="tel" name="phone" placeholder="Ваш телефон" required>
+            <button class="btn btn--full" type="submit">Викликати замірника</button>
+            <p class="form__message" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== ДО / ПІСЛЯ ===== -->
+    <section id="works" class="section section--dark">
+      <div class="container">
+        <h2>До і після</h2>
+        <p class="muted">Потягніть повзунок, щоб порівняти.</p>
+        <!-- Два шари: «після» зверху, його ширину змінює JS -->
+        <div class="compare" id="compare">
+          <div class="compare__img compare__img--before"><span>ДО</span></div>
+          <div class="compare__img compare__img--after" id="after"><span>ПІСЛЯ</span></div>
+          <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Порівняння до і після">
+        </div>
+        <div class="projects">
+          <div><b>ЖК «Сонячний»</b><span>72 м² · капітальний · 52 дні</span></div>
+          <div><b>Вул. Короленка</b><span>48 м² · косметичний · 28 днів</span></div>
+          <div><b>ЖК «Левобережний»</b><span>110 м² · дизайнерський · 90 днів</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЕТАПИ ===== -->
+    <section id="steps" class="section">
+      <div class="container">
+        <h2>Як ми працюємо</h2>
+        <!-- Нумерований список: цифри малює CSS-лічильник -->
+        <ol class="steps">
+          <li><h3>Замір</h3><p>Безкоштовно приїжджаємо, міряємо, обговорюємо побажання.</p></li>
+          <li><h3>Кошторис</h3><p>Детальний розрахунок по кожній роботі і матеріалу.</p></li>
+          <li><h3>Договір</h3><p>Фіксуємо ціну, терміни і графік оплат по етапах.</p></li>
+          <li><h3>Ремонт</h3><p>Працює своя бригада, прораб на зв'язку щодня.</p></li>
+          <li><h3>Здача</h3><p>Приймаєте роботу за чеклистом, ми прибираємо після себе.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© Майстер Плюс. Концепт-проєкт від <b>BLXCK AGENCY</b>, компанія вигадана, ціни умовні.</div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ===== ПОВЕРНЕННЯ НА САЙТ BLXCK =====
+       Плаваюча кнопка «назад». Стилі прямо тут, щоб не чіпати style.css концепту.
+       Якщо сторінка відкрита як прев'ю (в iframe на сайті агенції), кнопку ховаємо. -->
+  <a id="blxck-back" href="../../index.html#portfolio"
+     style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b0b0b;color:#f2f2ee;border:1px solid #f2f2ee;padding:10px 16px;font:500 12px/1 monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">← BLXCK / Портфоліо</a>
+  <script>if (window.self !== window.top) document.getElementById("blxck-back").remove();</script>
+</body>
+</html>
